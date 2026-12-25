@@ -4,201 +4,297 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merry Christmas 🎄</title>
+<title>For Pari ♡</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ overflow-x:hidden;
+ background:radial-gradient(circle at top,#283052,#101321 65%,#080b15);
+ color:white;
+ font-family:Georgia,serif;
+ text-align:center;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at center,
-    #252044, #100e19 70%);
-  font-family: Georgia, serif;
-  color: white;
+.hero{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:25px 15px;
+ position:relative;
 }
 
-h1 {
-  color: #f5d58c;
-  font-size: clamp(28px, 8vw, 42px);
-  text-shadow: 0 0 15px gold, 0 0 30px orange;
-  animation: glow 2s infinite alternate;
-  margin-bottom: 0;
+.tag{
+ color:#e9c98c;
+ letter-spacing:4px;
+ font-size:11px;
 }
 
-.subtitle {
-  color: #f7e7c5;
-  letter-spacing: 3px;
-  font-size: 12px;
-  margin-top: 10px;
+h1{
+ color:#f8dba2;
+ font-size:clamp(38px,10vw,58px);
+ margin:15px 0;
+ text-shadow:0 0 20px #e9bd69;
+ animation:glow 2s infinite alternate;
 }
 
-svg {
-  width: min(90vw, 380px);
-  max-height: 65vh;
-  overflow: visible;
+.subtitle{
+ color:#f6e8ce;
+ letter-spacing:2px;
+ font-size:13px;
 }
 
-.tree {
-  fill: none;
-  stroke: #e7c58e;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 8px gold);
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: draw 5s ease forwards;
+.tree{
+ width:min(90vw,340px);
+ filter:drop-shadow(0 0 14px #dcb76d);
 }
 
-.star {
-  fill: #ffe69a;
-  filter: drop-shadow(0 0 12px gold);
-  animation: starGlow 1s infinite alternate;
-  transform-origin: 150px 25px;
+.branch{
+ fill:none;
+ stroke:#e9ca8c;
+ stroke-width:2.5;
+ stroke-linecap:round;
+ stroke-dasharray:1000;
+ stroke-dashoffset:1000;
+ animation:draw 5s ease forwards;
 }
 
-.light {
-  stroke: none;
-  animation: blink 1s infinite alternate;
-  filter: drop-shadow(0 0 7px currentColor);
+.star{
+ fill:#ffe6a5;
+ filter:drop-shadow(0 0 12px gold);
+ animation:twinkle 1s infinite alternate;
+ transform-origin:150px 30px;
 }
 
-.light:nth-of-type(2n) {
-  animation-delay: .5s;
+.lights{
+ animation:blink 1s infinite alternate;
+ filter:drop-shadow(0 0 7px currentColor);
 }
 
-@keyframes draw {
-  to { stroke-dashoffset: 0; }
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes glow{to{text-shadow:0 0 35px gold}}
+@keyframes twinkle{to{opacity:.5;transform:scale(.8)}}
+@keyframes blink{to{opacity:.3}}
+
+button{
+ border:1px solid #e7c98c;
+ background:linear-gradient(135deg,#d7ad67,#93652e);
+ color:white;
+ padding:14px 25px;
+ border-radius:30px;
+ font-size:14px;
+ font-family:Georgia,serif;
+ cursor:pointer;
+ box-shadow:0 0 20px #d5ad6844;
+ margin:10px;
 }
 
-@keyframes glow {
-  to { text-shadow: 0 0 25px gold, 0 0 40px orange; }
+button:active{transform:scale(.96)}
+
+.gift{
+ font-size:75px;
+ cursor:pointer;
+ display:inline-block;
+ animation:bounce 1.5s infinite;
+ filter:drop-shadow(0 0 15px #eac778);
 }
 
-@keyframes starGlow {
-  to { opacity: .5; transform: scale(.85); }
+@keyframes bounce{
+ 50%{transform:translateY(-12px)}
 }
 
-@keyframes blink {
-  from { opacity: .35; }
-  to { opacity: 1; }
+.note{
+ display:none;
+ width:min(92%,420px);
+ margin:25px auto;
+ padding:28px 22px;
+ border:1px solid #c9a76b;
+ border-radius:18px;
+ background:linear-gradient(145deg,#22243a,#15182b);
+ box-shadow:0 0 30px #eac77833;
+ line-height:1.9;
+ animation:appear 1s ease;
 }
 
-.snow {
-  position: fixed;
-  top: -20px;
-  color: white;
-  pointer-events: none;
-  animation: snowfall linear infinite;
+.note h2{color:#f4d59c}
+.note p{color:#f2e7d6;font-size:15px}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-@keyframes snowfall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
-  }
+.snow{
+ position:fixed;
+ top:-20px;
+ color:white;
+ pointer-events:none;
+ animation:fall linear infinite;
+ z-index:5;
 }
 
-.sparkle {
-  position: fixed;
-  color: #ffe5a3;
-  animation: float 4s infinite ease-in-out;
-  pointer-events: none;
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
 }
 
-@keyframes float {
-  50% { transform: translateY(-25px); opacity: .3; }
+.footer{
+ color:#d8c5a6;
+ font-size:12px;
+ letter-spacing:2px;
+ margin:35px 0;
 }
 
-@media(max-height: 650px) {
-  svg { max-height: 55vh; }
-  h1 { font-size: 27px; }
+#hearts{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:10;
+}
+
+.heart{
+ position:absolute;
+ bottom:-20px;
+ animation:heartUp 4s linear forwards;
+}
+
+@keyframes heartUp{
+ to{transform:translateY(-100vh) rotate(40deg);opacity:0}
 }
 </style>
 </head>
 
 <body>
 
+<div id="hearts"></div>
+
+<section class="hero">
+
+<p class="tag">✦ A LITTLE CHRISTMAS SURPRISE ✦</p>
+
 <h1>Merry Christmas</h1>
-<p class="subtitle">✨ WISHING YOU JOY & MAGIC ✨</p>
 
-<svg viewBox="0 0 300 300">
+<p class="subtitle">A LITTLE MAGIC, MADE JUST FOR PARI ♡</p>
 
-  <!-- Christmas Tree -->
-  <path class="tree" d="
-  M150 45
-  C145 65 120 85 130 88
-  C145 90 165 75 150 100
-  C140 115 105 130 125 135
-  C145 140 170 112 150 145
-  C135 165 90 175 115 182
-  C135 188 165 165 150 195
-  C145 210 105 220 85 220
-  Q150 215 215 220
-  C195 220 155 210 150 195
-  M150 195 Q150 210 150 245
-  "/>
+<svg class="tree" viewBox="0 0 300 300">
 
-  <!-- Star -->
-  <path class="star" d="
-  M150 12 L155 25 L169 25 L158 34
-  L162 48 L150 40 L138 48
-  L142 34 L131 25 L145 25 Z"/>
+<path class="branch" d="
+M150 45
+C140 70 120 85 130 90
+C145 95 165 75 150 105
+C135 125 100 130 120 140
+C145 150 170 120 150 155
+C135 180 90 185 115 195
+C140 205 165 175 150 210
+C140 225 110 230 85 230
+Q150 220 215 230
+M150 210 L150 260"/>
 
-  <!-- Colourful Lights -->
-  <circle class="light" cx="145" cy="83" r="4" fill="#ff5252"/>
-  <circle class="light" cx="132" cy="105" r="4" fill="#ffe45e"/>
-  <circle class="light" cx="163" cy="119" r="4" fill="#55eaff"/>
-  <circle class="light" cx="125" cy="145" r="4" fill="#ff69b4"/>
-  <circle class="light" cx="174" cy="155" r="4" fill="#72ff83"/>
-  <circle class="light" cx="112" cy="181" r="4" fill="#ffe45e"/>
-  <circle class="light" cx="150" cy="190" r="4" fill="#ff5252"/>
-  <circle class="light" cx="190" cy="205" r="4" fill="#55eaff"/>
+<path class="star" d="
+M150 10 L156 26 L173 26
+L160 37 L165 54 L150 44
+L135 54 L140 37 L127 26
+L144 26 Z"/>
 
-  <!-- Tree Decorations -->
-  <circle cx="150" cy="125" r="5" fill="#ffcc55"/>
-  <circle cx="145" cy="170" r="5" fill="#ff6b9a"/>
-  <circle cx="175" cy="185" r="5" fill="#6beaff"/>
+<circle class="lights" cx="145" cy="85" r="5" fill="#ff6b75"/>
+<circle class="lights" cx="130" cy="115" r="5" fill="#ffe47a"/>
+<circle class="lights" cx="165" cy="135" r="5" fill="#72dcff"/>
+<circle class="lights" cx="120" cy="160" r="5" fill="#ff82c6"/>
+<circle class="lights" cx="175" cy="180" r="5" fill="#ffe47a"/>
+<circle class="lights" cx="110" cy="205" r="5" fill="#78ffba"/>
+<circle class="lights" cx="150" cy="220" r="5" fill="#ff6b75"/>
+<circle class="lights" cx="190" cy="215" r="5" fill="#72dcff"/>
 
-  <!-- Tree Base -->
-  <path d="M125 246 Q150 239 175 246"
-  stroke="#d9b783" fill="none" stroke-width="3"/>
+<circle cx="150" cy="110" r="4" fill="#ffe7aa"/>
+<circle cx="145" cy="175" r="5" fill="#ff82c6"/>
 
 </svg>
 
-<p style="color:#f7dca5; font-size:14px;">
-  May your Christmas sparkle with happiness ❤️
+<p style="color:#e9d5b2">
+May your Christmas be filled with magic ✨
 </p>
 
+<div class="gift" onclick="openGift()">🎁</div>
+
+<p style="color:#f5d8a4;font-size:13px">
+A little gift is waiting for you...
+</p>
+
+<button onclick="openGift()">Open Your Surprise ♡</button>
+
+<div id="letter" class="note">
+
+<h2>For Pari ♡</h2>
+
+<p>Merry Christmas, Pari! 🎄</p>
+
+<p>
+Some people make ordinary days feel a little
+more special, and you're one of those people.
+</p>
+
+<p>
+I hope this Christmas brings you endless
+happiness, beautiful memories, and countless
+reasons to smile.
+</p>
+
+<p>
+Never stop being the wonderful person you are.
+May all your little wishes come true.
+</p>
+
+<p style="color:#f4d59c">
+You deserve all the happiness in the world. ❤️
+</p>
+
+<h2>With warm wishes ♡</h2>
+
+<p style="font-size:12px;letter-spacing:2px">
+MADE WITH CARE, JUST FOR YOU
+</p>
+
+</div>
+
+<div class="footer">
+✦ MADE WITH LOVE & CHRISTMAS MAGIC ✦
+</div>
+
+</section>
+
 <script>
-// Falling Snow
-for(let i = 0; i < 45; i++) {
-  let snow = document.createElement("div");
-  snow.className = "snow";
-  snow.innerHTML = "❄";
-  snow.style.left = Math.random()*100 + "vw";
-  snow.style.fontSize = (8 + Math.random()*14) + "px";
-  snow.style.animationDuration = (5 + Math.random()*8) + "s";
-  snow.style.animationDelay = Math.random()*8 + "s";
-  document.body.appendChild(snow);
+function openGift(){
+ const letter=document.getElementById("letter");
+ letter.style.display="block";
+ letter.scrollIntoView({behavior:"smooth",block:"center"});
+
+ for(let i=0;i<15;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="♥";
+  h.style.left=Math.random()*100+"vw";
+  h.style.color=["#ff91aa","#f5d59b","#ffffff"][i%3];
+  h.style.fontSize=(15+Math.random()*18)+"px";
+  document.getElementById("hearts").appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+ }
 }
 
-// Floating Sparkles
-for(let i = 0; i < 15; i++) {
-  let sparkle = document.createElement("div");
-  sparkle.className = "sparkle";
-  sparkle.innerHTML = "✦";
-  sparkle.style.left = Math.random()*100 + "vw";
-  sparkle.style.top = Math.random()*100 + "vh";
-  sparkle.style.animationDelay = Math.random()*4 + "s";
-  document.body.appendChild(sparkle);
+// Snowfall
+for(let i=0;i<55;i++){
+ let s=document.createElement("div");
+ s.className="snow";
+ s.innerHTML="❄";
+ s.style.left=Math.random()*100+"vw";
+ s.style.fontSize=(8+Math.random()*14)+"px";
+ s.style.animationDuration=(5+Math.random()*9)+"s";
+ s.style.animationDelay=Math.random()*8+"s";
+ document.body.appendChild(s);
 }
 </script>
 
