@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center,
+    #252044, #100e19 70%);
+  font-family: Georgia, serif;
+  color: white;
+}
+
+h1 {
+  color: #f5d58c;
+  font-size: clamp(28px, 8vw, 42px);
+  text-shadow: 0 0 15px gold, 0 0 30px orange;
+  animation: glow 2s infinite alternate;
+  margin-bottom: 0;
+}
+
+.subtitle {
+  color: #f7e7c5;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+svg {
+  width: min(90vw, 380px);
+  max-height: 65vh;
+  overflow: visible;
+}
+
+.tree {
+  fill: none;
+  stroke: #e7c58e;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px gold);
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 5s ease forwards;
+}
+
+.star {
+  fill: #ffe69a;
+  filter: drop-shadow(0 0 12px gold);
+  animation: starGlow 1s infinite alternate;
+  transform-origin: 150px 25px;
+}
+
+.light {
+  stroke: none;
+  animation: blink 1s infinite alternate;
+  filter: drop-shadow(0 0 7px currentColor);
+}
+
+.light:nth-of-type(2n) {
+  animation-delay: .5s;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes glow {
+  to { text-shadow: 0 0 25px gold, 0 0 40px orange; }
+}
+
+@keyframes starGlow {
+  to { opacity: .5; transform: scale(.85); }
+}
+
+@keyframes blink {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.sparkle {
+  position: fixed;
+  color: #ffe5a3;
+  animation: float 4s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes float {
+  50% { transform: translateY(-25px); opacity: .3; }
+}
+
+@media(max-height: 650px) {
+  svg { max-height: 55vh; }
+  h1 { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Merry Christmas</h1>
+<p class="subtitle">✨ WISHING YOU JOY & MAGIC ✨</p>
+
+<svg viewBox="0 0 300 300">
+
+  <!-- Christmas Tree -->
+  <path class="tree" d="
+  M150 45
+  C145 65 120 85 130 88
+  C145 90 165 75 150 100
+  C140 115 105 130 125 135
+  C145 140 170 112 150 145
+  C135 165 90 175 115 182
+  C135 188 165 165 150 195
+  C145 210 105 220 85 220
+  Q150 215 215 220
+  C195 220 155 210 150 195
+  M150 195 Q150 210 150 245
+  "/>
+
+  <!-- Star -->
+  <path class="star" d="
+  M150 12 L155 25 L169 25 L158 34
+  L162 48 L150 40 L138 48
+  L142 34 L131 25 L145 25 Z"/>
+
+  <!-- Colourful Lights -->
+  <circle class="light" cx="145" cy="83" r="4" fill="#ff5252"/>
+  <circle class="light" cx="132" cy="105" r="4" fill="#ffe45e"/>
+  <circle class="light" cx="163" cy="119" r="4" fill="#55eaff"/>
+  <circle class="light" cx="125" cy="145" r="4" fill="#ff69b4"/>
+  <circle class="light" cx="174" cy="155" r="4" fill="#72ff83"/>
+  <circle class="light" cx="112" cy="181" r="4" fill="#ffe45e"/>
+  <circle class="light" cx="150" cy="190" r="4" fill="#ff5252"/>
+  <circle class="light" cx="190" cy="205" r="4" fill="#55eaff"/>
+
+  <!-- Tree Decorations -->
+  <circle cx="150" cy="125" r="5" fill="#ffcc55"/>
+  <circle cx="145" cy="170" r="5" fill="#ff6b9a"/>
+  <circle cx="175" cy="185" r="5" fill="#6beaff"/>
+
+  <!-- Tree Base -->
+  <path d="M125 246 Q150 239 175 246"
+  stroke="#d9b783" fill="none" stroke-width="3"/>
+
+</svg>
+
+<p style="color:#f7dca5; font-size:14px;">
+  May your Christmas sparkle with happiness ❤️
+</p>
+
+<script>
+// Falling Snow
+for(let i = 0; i < 45; i++) {
+  let snow = document.createElement("div");
+  snow.className = "snow";
+  snow.innerHTML = "❄";
+  snow.style.left = Math.random()*100 + "vw";
+  snow.style.fontSize = (8 + Math.random()*14) + "px";
+  snow.style.animationDuration = (5 + Math.random()*8) + "s";
+  snow.style.animationDelay = Math.random()*8 + "s";
+  document.body.appendChild(snow);
+}
+
+// Floating Sparkles
+for(let i = 0; i < 15; i++) {
+  let sparkle = document.createElement("div");
+  sparkle.className = "sparkle";
+  sparkle.innerHTML = "✦";
+  sparkle.style.left = Math.random()*100 + "vw";
+  sparkle.style.top = Math.random()*100 + "vh";
+  sparkle.style.animationDelay = Math.random()*4 + "s";
+  document.body.appendChild(sparkle);
+}
+</script>
+
+</body>
+</html>
