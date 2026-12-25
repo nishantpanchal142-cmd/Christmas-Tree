@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pari ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at top,#283052,#101321 65%,#080b15);color:white;font-family:Georgia,serif;text-align:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px 15px;position:relative}
+.tag{color:#e9c98c;letter-spacing:4px;font-size:11px}
+h1{color:#f8dba2;font-size:clamp(38px,10vw,58px);margin:15px 0;text-shadow:0 0 20px #e9bd69;animation:glow 2s infinite alternate}
+.subtitle{color:#f6e8ce;letter-spacing:2px;font-size:13px}
+.tree{width:min(90vw,340px);filter:drop-shadow(0 0 14px #dcb76d)}
+.branch{fill:none;stroke:#e9ca8c;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 5s ease forwards}
+.star{fill:#ffe6a5;filter:drop-shadow(0 0 12px gold);animation:twinkle 1s infinite alternate;transform-origin:150px 30px}
+.lights{animation:blink 1s infinite alternate;filter:drop-shadow(0 0 7px currentColor)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes glow{to{text-shadow:0 0 35px gold}}
+@keyframes twinkle{to{opacity:.5;transform:scale(.8)}}
+@keyframes blink{to{opacity:.3}}
+button{border:1px solid #e7c98c;background:linear-gradient(135deg,#d7ad67,#93652e);color:white;padding:14px 25px;border-radius:30px;font-size:14px;font-family:Georgia,serif;cursor:pointer;box-shadow:0 0 20px #d5ad6844;margin:10px}
+button:active{transform:scale(.96)}
+.gift{font-size:75px;cursor:pointer;display:inline-block;animation:bounce 1.5s infinite;filter:drop-shadow(0 0 15px #eac778)}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+.note{display:none;width:min(92%,420px);margin:25px auto;padding:28px 22px;border:1px solid #c9a76b;border-radius:18px;background:linear-gradient(145deg,#22243a,#15182b);box-shadow:0 0 30px #eac77833;line-height:1.9;animation:appear 1s ease}
+.note h2{color:#f4d59c}
+.note p{color:#f2e7d6;font-size:15px}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.snow{position:fixed;top:-20px;color:white;pointer-events:none;animation:fall linear infinite;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.footer{color:#d8c5a6;font-size:12px;letter-spacing:2px;margin:35px 0}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.heart{position:absolute;bottom:-20px;animation:heartUp 4s linear forwards}
+@keyframes heartUp{to{transform:translateY(-100vh) rotate(40deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<section class="hero">
+<p class="tag">✦ A LITTLE CHRISTMAS SURPRISE ✦</p>
+<h1>Merry Christmas</h1>
+<p class="subtitle">A LITTLE MAGIC, MADE JUST FOR PARI ♡</p>
+<svg class="tree" viewBox="0 0 300 300" role="img" aria-label="A glowing Christmas tree">
+<path class="branch" d="M150 45 C140 70 120 85 130 90 C145 95 165 75 150 105 C135 125 100 130 120 140 C145 150 170 120 150 155 C135 180 90 185 115 195 C140 205 165 175 150 210 C140 225 110 230 85 230 Q150 220 215 230 M150 210 L150 260"/>
+<path class="star" d="M150 10 L156 26 L173 26 L160 37 L165 54 L150 44 L135 54 L140 37 L127 26 L144 26 Z"/>
+<circle class="lights" cx="145" cy="85" r="5" fill="#ff6b75"/>
+<circle class="lights" cx="130" cy="115" r="5" fill="#ffe47a"/>
+<circle class="lights" cx="165" cy="135" r="5" fill="#72dcff"/>
+<circle class="lights" cx="120" cy="160" r="5" fill="#ff82c6"/>
+<circle class="lights" cx="175" cy="180" r="5" fill="#ffe47a"/>
+<circle class="lights" cx="110" cy="205" r="5" fill="#78ffba"/>
+<circle class="lights" cx="150" cy="220" r="5" fill="#ff6b75"/>
+<circle class="lights" cx="190" cy="215" r="5" fill="#72dcff"/>
+<circle cx="150" cy="110" r="4" fill="#ffe7aa"/>
+<circle cx="145" cy="175" r="5" fill="#ff82c6"/>
+</svg>
+<p style="color:#e9d5b2">May your Christmas be filled with magic ✨</p>
+<div class="gift" onclick="openGift()" role="button" tabindex="0" aria-label="Open your Christmas gift" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGift()}">🎁</div>
+<p style="color:#f5d8a4;font-size:13px">A little gift is waiting for you...</p>
+<button onclick="openGift()">Open Your Surprise ♡</button>
+<div id="letter" class="note" aria-live="polite">
+<h2>For Pari ♡</h2>
+<p>Merry Christmas, Pari! 🎄</p>
+<p>Some people make ordinary days feel a little more special, and you're one of those people.</p>
+<p>I hope this Christmas brings you endless happiness, beautiful memories, and countless reasons to smile.</p>
+<p>Never stop being the wonderful person you are. May all your little wishes come true.</p>
+<p style="color:#f4d59c">You deserve all the happiness in the world. ❤️</p>
+<h2>With warm wishes ♡</h2>
+<p style="font-size:12px;letter-spacing:2px">MADE WITH CARE, JUST FOR YOU</p>
+</div>
+<div class="footer">✦ MADE WITH LOVE &amp; CHRISTMAS MAGIC ✦</div>
+</section>
+<script>
+function openGift(){
+ const letter=document.getElementById("letter");
+ letter.style.display="block";
+ letter.scrollIntoView({behavior:"smooth",block:"center"});
+ for(let i=0;i<15;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.textContent="♥";
+  h.style.left=Math.random()*100+"vw";
+  h.style.color=["#ff91aa","#f5d59b","#ffffff"][i%3];
+  h.style.fontSize=(15+Math.random()*18)+"px";
+  document.getElementById("hearts").appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+ }
+}
+for(let i=0;i<55;i++){
+ let s=document.createElement("div");
+ s.className="snow";
+ s.textContent="❄";
+ s.style.left=Math.random()*100+"vw";
+ s.style.fontSize=(8+Math.random()*14)+"px";
+ s.style.animationDuration=(5+Math.random()*9)+"s";
+ s.style.animationDelay=Math.random()*8+"s";
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
